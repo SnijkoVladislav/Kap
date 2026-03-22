@@ -90,7 +90,7 @@ const onRecordingTrayClick = (event: KeyboardEvent) => {
 
 let quickRecordBlink: NodeJS.Timeout | undefined;
 
-const recordingIcon = path.join(__dirname, '..', 'static', 'menubarRecordingTemplate.png');
+const recordingIcon = path.join(__dirname, '..', 'static', 'menubarRecording.png');
 const defaultIcon = path.join(__dirname, '..', 'static', 'menubarDefaultTemplate.png');
 
 export const setQuickRecordingTray = () => {
