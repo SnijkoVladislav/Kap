@@ -8,7 +8,8 @@ const shortcutToAccelerator = require('../utils/shortcut-to-accelerator');
 
 export const shortcuts = {
   triggerCropper: 'Toggle Kap',
-  triggerScreenshot: 'Take Screenshot'
+  triggerScreenshot: 'Take Screenshot',
+  triggerQuickRecord: 'Quick Record (Fullscreen)'
 };
 
 const shortcutSchema = {
@@ -163,6 +164,11 @@ if (settings.has('cropperShortcut')) {
 // Set default screenshot shortcut if not already configured
 if (!settings.get('shortcuts.triggerScreenshot')) {
   settings.set('shortcuts.triggerScreenshot', 'Command+Shift+S');
+}
+
+// Set default quick record shortcut if not already configured
+if (!settings.get('shortcuts.triggerQuickRecord')) {
+  settings.set('shortcuts.triggerQuickRecord', 'Command+Shift+R');
 }
 
 settings.set('cropper' as any, {});

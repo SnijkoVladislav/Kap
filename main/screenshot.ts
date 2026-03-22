@@ -82,3 +82,5 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
 };
 
 export const takeScreenshot = (mode?: ScreenshotMode) => captureScreenshot(mode);
+
+export {startQuickRecording} from './quick-record';
