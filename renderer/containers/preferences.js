@@ -280,6 +280,21 @@ export default class PreferencesContainer extends Container {
     }
   };
 
+  pickScreenshotDir = () => {
+    const {dialog, getCurrentWindow} = this.remote;
+
+    const directories = dialog.showOpenDialogSync(getCurrentWindow(), {
+      properties: [
+        'openDirectory',
+        'createDirectory'
+      ]
+    });
+
+    if (directories) {
+      this.toggleSetting('screenshotDir', directories[0]);
+    }
+  };
+
   setAudioInputDeviceId = id => {
     this.setState({audioInputDeviceId: id});
     this.settings.set('audioInputDeviceId', id);

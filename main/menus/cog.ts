@@ -6,6 +6,7 @@ import {getAudioDevices, getDefaultInputDevice} from '../utils/devices';
 import {settings} from '../common/settings';
 import {defaultInputDeviceId} from '../common/constants';
 import {hasMicrophoneAccess} from '../common/system-permissions';
+import {takeScreenshot} from '../screenshot';
 
 const getCogMenuTemplate = async (): Promise<MenuOptions> => [
   getAboutMenuItem(),
@@ -21,6 +22,7 @@ const getCogMenuTemplate = async (): Promise<MenuOptions> => [
   {
     type: 'separator'
   },
+  getScreenshotMenuItem(),
   getOpenFileMenuItem(),
   getExportHistoryMenuItem(),
   {
@@ -93,6 +95,25 @@ const getMicrophoneItem = async (): Promise<MenuOptions[number]> => {
     visible: hasMicrophoneAccess()
   };
 };
+
+const getScreenshotMenuItem = (): MenuOptions[number] => ({
+  id: MenuItemId.takeScreenshot,
+  label: 'Take Screenshot',
+  submenu: [
+    {
+      label: 'Area Selection',
+      click: () => takeScreenshot('area')
+    },
+    {
+      label: 'Full Screen',
+      click: () => takeScreenshot('fullscreen')
+    },
+    {
+      label: 'Window',
+      click: () => takeScreenshot('window')
+    }
+  ]
+});
 
 export const getCogMenu = async () => {
   return Menu.buildFromTemplate(

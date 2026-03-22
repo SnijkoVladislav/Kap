@@ -19,7 +19,8 @@ export enum MenuItemId {
   stopRecording = 'stopRecording',
   pauseRecording = 'pauseRecording',
   resumeRecording = 'resumeRecording',
-  duration = 'duration'
+  duration = 'duration',
+  takeScreenshot = 'takeScreenshot'
 }
 
 export const getCurrentMenuItem = (id: MenuItemId) => {

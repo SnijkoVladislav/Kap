@@ -7,13 +7,17 @@ const {defaultInputDeviceId} = require('./constants');
 const shortcutToAccelerator = require('../utils/shortcut-to-accelerator');
 
 export const shortcuts = {
-  triggerCropper: 'Toggle Kap'
+  triggerCropper: 'Toggle Kap',
+  triggerScreenshot: 'Take Screenshot'
 };
 
 const shortcutSchema = {
   type: 'string',
   default: ''
 };
+
+export type ScreenshotMode = 'area' | 'fullscreen' | 'window';
+export type ScreenshotFormat = 'png' | 'jpg';
 
 interface Settings {
   kapturesDir: string;
@@ -37,6 +41,9 @@ interface Settings {
   shortcuts: {
     [key in keyof typeof shortcuts]: string
   };
+  screenshotDir: string;
+  screenshotFormat: ScreenshotFormat;
+  screenshotMode: ScreenshotMode;
   version: string;
 }
 
@@ -120,6 +127,20 @@ export const settings = new Store<Settings>({
       properties: Object.keys(shortcuts).reduce((acc, key) => ({...acc, [key]: shortcutSchema}), {}),
       default: {}
     },
+    screenshotDir: {
+      type: 'string',
+      default: `${homedir()}/Desktop`
+    },
+    screenshotFormat: {
+      type: 'string',
+      enum: ['png', 'jpg'],
+      default: 'png'
+    },
+    screenshotMode: {
+      type: 'string',
+      enum: ['area', 'fullscreen', 'window'],
+      default: 'area'
+    },
     version: {
       type: 'string',
       default: ''
@@ -137,6 +158,11 @@ if (settings.has('recordKeyboardShortcut')) {
 if (settings.has('cropperShortcut')) {
   settings.set('shortcuts.triggerCropper', shortcutToAccelerator(settings.get('cropperShortcut')));
   settings.delete('cropperShortcut');
+}
+
+// Set default screenshot shortcut if not already configured
+if (!settings.get('shortcuts.triggerScreenshot')) {
+  settings.set('shortcuts.triggerScreenshot', 'Command+Shift+S');
 }
 
 settings.set('cropper' as any, {});

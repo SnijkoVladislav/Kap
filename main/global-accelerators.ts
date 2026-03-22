@@ -2,6 +2,7 @@ import {globalShortcut} from 'electron';
 import {ipcMain as ipc} from 'electron-better-ipc';
 import {settings} from './common/settings';
 import {windowManager} from './windows/manager';
+import {takeScreenshot} from './screenshot';
 
 const openCropper = () => {
   if (!windowManager.cropper?.isOpen()) {
@@ -11,7 +12,8 @@ const openCropper = () => {
 
 // All settings that should be loaded and handled as global accelerators
 const handlers = new Map<string, () => void>([
-  ['triggerCropper', openCropper]
+  ['triggerCropper', openCropper],
+  ['triggerScreenshot', () => takeScreenshot()]
 ]);
 
 // If no action is passed, it resets

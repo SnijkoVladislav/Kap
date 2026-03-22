@@ -55,7 +55,11 @@ class General extends React.Component {
       category,
       lossyCompression,
       shortcuts,
-      shortcutMap
+      shortcutMap,
+      screenshotDir,
+      screenshotFormat,
+      screenshotMode,
+      pickScreenshotDir
     } = this.props;
 
     const {showCursorSupported} = this.state;
@@ -66,6 +70,7 @@ class General extends React.Component {
     }));
 
     const kapturesDirPath = tildify(kapturesDir);
+    const screenshotDirPath = tildify(screenshotDir || '~/Desktop');
     const tabIndex = category === 'general' ? 0 : -1;
     const fpsOptions = [{label: '30 FPS', value: false}, {label: '60 FPS', value: true}];
 
@@ -189,6 +194,40 @@ class General extends React.Component {
           <Button tabIndex={tabIndex} title="Choose" onClick={pickKapturesDir}/>
         </Item>
         <Item
+          key="screenshotSettings"
+          parentItem
+          title="Screenshots"
+          subtitle="Configure screenshot capture settings"
+        >
+          <Select
+            tabIndex={tabIndex}
+            options={[
+              {label: 'Area Selection', value: 'area'},
+              {label: 'Full Screen', value: 'fullscreen'},
+              {label: 'Window', value: 'window'}
+            ]}
+            selected={screenshotMode}
+            onSelect={value => toggleSetting('screenshotMode', value)}/>
+        </Item>
+        <Item key="screenshotFormat" subtitle="Screenshot format">
+          <Select
+            tabIndex={tabIndex}
+            options={[
+              {label: 'PNG', value: 'png'},
+              {label: 'JPG', value: 'jpg'}
+            ]}
+            selected={screenshotFormat}
+            onSelect={value => toggleSetting('screenshotFormat', value)}/>
+        </Item>
+        <Item
+          key="pickScreenshotDir"
+          subtitle={screenshotDirPath}
+          tooltip={screenshotDir}
+          onSubtitleClick={() => electron.shell.openPath(screenshotDir)}
+        >
+          <Button tabIndex={tabIndex} title="Choose" onClick={pickScreenshotDir}/>
+        </Item>
+        <Item
           key="lossyCompression"
           parentItem
           title="Lossy GIF compression"
@@ -227,7 +266,11 @@ General.propTypes = {
   category: PropTypes.string,
   shortcutMap: PropTypes.object,
   shortcuts: PropTypes.object,
-  lossyCompression: PropTypes.bool
+  lossyCompression: PropTypes.bool,
+  screenshotDir: PropTypes.string,
+  screenshotFormat: PropTypes.string,
+  screenshotMode: PropTypes.string,
+  pickScreenshotDir: PropTypes.elementType.isRequired
 };
 
 export default connect(
@@ -247,7 +290,10 @@ export default connect(
     category,
     lossyCompression,
     shortcuts,
-    shortcutMap
+    shortcutMap,
+    screenshotDir,
+    screenshotFormat,
+    screenshotMode
   }) => ({
     showCursor,
     highlightClicks,
@@ -263,7 +309,10 @@ export default connect(
     category,
     lossyCompression,
     shortcuts,
-    shortcutMap
+    shortcutMap,
+    screenshotDir,
+    screenshotFormat,
+    screenshotMode
   }),
   ({
     toggleSetting,
@@ -272,7 +321,8 @@ export default connect(
     pickKapturesDir,
     setOpenOnStartup,
     updateShortcut,
-    toggleShortcuts
+    toggleShortcuts,
+    pickScreenshotDir
   }) => ({
     toggleSetting,
     toggleRecordAudio,
@@ -280,6 +330,7 @@ export default connect(
     pickKapturesDir,
     setOpenOnStartup,
     updateShortcut,
-    toggleShortcuts
+    toggleShortcuts,
+    pickScreenshotDir
   })
 )(General);
