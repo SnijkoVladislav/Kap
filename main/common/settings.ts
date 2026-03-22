@@ -160,7 +160,7 @@ export const settings = new Store<Settings>({
     },
     soundEnd: {
       type: 'string',
-      default: '/System/Library/Sounds/Hero.aiff'
+      default: '/System/Library/Sounds/Bottle.aiff'
     },
     version: {
       type: 'string',
