@@ -90,16 +90,19 @@ const onRecordingTrayClick = (event: KeyboardEvent) => {
 
 let quickRecordBlink: NodeJS.Timeout | undefined;
 
+const recordingIcon = path.join(__dirname, '..', 'static', 'menubarRecordingTemplate.png');
+const defaultIcon = path.join(__dirname, '..', 'static', 'menubarDefaultTemplate.png');
+
 export const setQuickRecordingTray = () => {
   tray.removeAllListeners('click');
   tray.removeAllListeners('right-click');
 
   let visible = true;
-  tray.setTitle('🔴');
+  tray.setImage(recordingIcon);
 
   quickRecordBlink = setInterval(() => {
     visible = !visible;
-    tray.setTitle(visible ? '🔴' : '');
+    tray.setImage(visible ? recordingIcon : defaultIcon);
   }, 700);
 };
 
@@ -109,7 +112,7 @@ export const resetQuickRecordingTray = () => {
     quickRecordBlink = undefined;
   }
 
-  tray.setTitle('');
+  tray.setImage(defaultIcon);
   resetTray();
 };
 
