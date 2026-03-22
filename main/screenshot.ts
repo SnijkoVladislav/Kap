@@ -2,7 +2,7 @@ import {execFile} from 'child_process';
 import {promisify} from 'util';
 import {existsSync} from 'fs';
 import path from 'path';
-import {shell} from 'electron';
+import {shell, clipboard} from 'electron';
 import moment from 'moment';
 import {settings, ScreenshotMode, ScreenshotFormat} from './common/settings';
 import {ensureScreenCapturePermissions} from './common/system-permissions';
@@ -66,9 +66,12 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
       return;
     }
 
+    // Copy file path to clipboard
+    clipboard.writeText(filePath);
+
     notify({
       title: 'Screenshot saved',
-      body: `Click to reveal ${filename}`,
+      body: `Path copied to clipboard: ${filename}`,
       click: () => {
         shell.showItemInFolder(filePath);
       }
