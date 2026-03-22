@@ -46,6 +46,9 @@ interface Settings {
   captureDir: string;
   screenshotFormat: ScreenshotFormat;
   screenshotMode: ScreenshotMode;
+  soundNotification: boolean;
+  soundStart: string;
+  soundEnd: string;
   version: string;
 }
 
@@ -146,6 +149,18 @@ export const settings = new Store<Settings>({
       type: 'string',
       enum: ['area', 'fullscreen', 'window'],
       default: 'area'
+    },
+    soundNotification: {
+      type: 'boolean',
+      default: true
+    },
+    soundStart: {
+      type: 'string',
+      default: '/System/Library/Sounds/Tink.aiff'
+    },
+    soundEnd: {
+      type: 'string',
+      default: '/System/Library/Sounds/Hero.aiff'
     },
     version: {
       type: 'string',

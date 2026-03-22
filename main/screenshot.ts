@@ -7,6 +7,7 @@ import moment from 'moment';
 import {settings, ScreenshotMode, ScreenshotFormat} from './common/settings';
 import {ensureScreenCapturePermissions} from './common/system-permissions';
 import {notify} from './utils/notifications';
+import {playCaptureStartSound, playCaptureEndSound} from './utils/sound';
 import {windowManager} from './windows/manager';
 
 const execFileAsync = promisify(execFile);
@@ -59,6 +60,7 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
   args.push(filePath);
 
   try {
+    playCaptureStartSound();
     await execFileAsync('/usr/sbin/screencapture', args);
 
     // Check if the file was actually created (user may have cancelled area/window selection)
@@ -66,7 +68,8 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
       return;
     }
 
-    // Copy file path to clipboard
+    // Play end sound and copy file path to clipboard
+    playCaptureEndSound();
     clipboard.writeText(filePath);
 
     notify({

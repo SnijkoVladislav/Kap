@@ -6,6 +6,7 @@ import moment from 'moment';
 import {settings} from './common/settings';
 import {ensureScreenCapturePermissions} from './common/system-permissions';
 import {notify} from './utils/notifications';
+import {playCaptureStartSound, playCaptureEndSound} from './utils/sound';
 
 const createAperture = require('aperture');
 const aperture = createAperture();
@@ -41,7 +42,8 @@ export const startQuickRecording = async (): Promise<void> => {
       // Move from temp to save directory
       await copyFile(tempFilePath, finalPath);
 
-      // Copy path to clipboard
+      // Play end sound and copy path to clipboard
+      playCaptureEndSound();
       clipboard.writeText(finalPath);
 
       notify({
@@ -97,6 +99,7 @@ export const startQuickRecording = async (): Promise<void> => {
 
   try {
     await aperture.startRecording(apertureOptions);
+    playCaptureStartSound();
 
     notify({
       title: 'Recording started',
