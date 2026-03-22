@@ -33,7 +33,7 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
     windowManager.cropper.close();
   }
 
-  const args: string[] = [];
+  const args: string[] = ['-x']; // -x disables the default macOS screenshot sound
 
   switch (screenshotMode) {
     case 'area':
