@@ -88,14 +88,27 @@ const onRecordingTrayClick = (event: KeyboardEvent) => {
   stopRecording();
 };
 
+let quickRecordBlink: NodeJS.Timeout | undefined;
+
 export const setQuickRecordingTray = () => {
-  tray.setImage(path.join(__dirname, '..', 'static', 'pauseTemplate.png'));
-  tray.setTitle('● REC');
   tray.removeAllListeners('click');
   tray.removeAllListeners('right-click');
+
+  let visible = true;
+  tray.setTitle('🔴');
+
+  quickRecordBlink = setInterval(() => {
+    visible = !visible;
+    tray.setTitle(visible ? '🔴' : '');
+  }, 700);
 };
 
 export const resetQuickRecordingTray = () => {
+  if (quickRecordBlink) {
+    clearInterval(quickRecordBlink);
+    quickRecordBlink = undefined;
+  }
+
   tray.setTitle('');
   resetTray();
 };
