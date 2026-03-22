@@ -7,6 +7,7 @@ import {settings} from './common/settings';
 import {ensureScreenCapturePermissions} from './common/system-permissions';
 import {notify} from './utils/notifications';
 import {playCaptureStartSound, playCaptureEndSound} from './utils/sound';
+import {setQuickRecordingTray, resetQuickRecordingTray} from './tray';
 
 const createAperture = require('aperture');
 const aperture = createAperture();
@@ -26,6 +27,8 @@ export const startQuickRecording = async (): Promise<void> => {
   // If already recording, stop and save
   if (isQuickRecording) {
     isQuickRecording = false;
+
+    resetQuickRecordingTray();
 
     try {
       const tempFilePath = await aperture.stopRecording();
@@ -100,6 +103,7 @@ export const startQuickRecording = async (): Promise<void> => {
   try {
     await aperture.startRecording(apertureOptions);
     playCaptureStartSound();
+    setQuickRecordingTray();
 
     notify({
       title: 'Recording started',
@@ -108,5 +112,6 @@ export const startQuickRecording = async (): Promise<void> => {
   } catch (error) {
     console.error('Quick record start failed:', error);
     isQuickRecording = false;
+    resetQuickRecordingTray();
   }
 };

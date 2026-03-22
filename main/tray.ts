@@ -88,6 +88,18 @@ const onRecordingTrayClick = (event: KeyboardEvent) => {
   stopRecording();
 };
 
+export const setQuickRecordingTray = () => {
+  tray.setImage(path.join(__dirname, '..', 'static', 'pauseTemplate.png'));
+  tray.setTitle('● REC');
+  tray.removeAllListeners('click');
+  tray.removeAllListeners('right-click');
+};
+
+export const resetQuickRecordingTray = () => {
+  tray.setTitle('');
+  resetTray();
+};
+
 const animateIcon = async () => new Promise<void>(resolve => {
   const interval = 20;
   let i = 0;
