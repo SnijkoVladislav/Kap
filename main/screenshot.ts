@@ -23,7 +23,7 @@ const captureScreenshot = async (mode?: ScreenshotMode): Promise<void> => {
 
   const screenshotMode = mode ?? settings.get('screenshotMode') as ScreenshotMode;
   const format = settings.get('screenshotFormat') as ScreenshotFormat;
-  const saveDir = settings.get('screenshotDir');
+  const saveDir = (settings.get('captureDir') || settings.get('screenshotDir')) as string;
   const filename = generateFilename(format);
   const filePath = path.join(saveDir, filename);
 

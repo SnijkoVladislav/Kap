@@ -43,6 +43,7 @@ interface Settings {
     [key in keyof typeof shortcuts]: string
   };
   screenshotDir: string;
+  captureDir: string;
   screenshotFormat: ScreenshotFormat;
   screenshotMode: ScreenshotMode;
   version: string;
@@ -129,6 +130,10 @@ export const settings = new Store<Settings>({
       default: {}
     },
     screenshotDir: {
+      type: 'string',
+      default: `${homedir()}/Desktop`
+    },
+    captureDir: {
       type: 'string',
       default: `${homedir()}/Desktop`
     },
